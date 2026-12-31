@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<!--
+Air-Tight Windows & Remodeling, Richland WA. Spec demo by Foresight Productions.
+Idea: "If you call it home but don't like the house, change it!" One arched window never moves while the room around it is swapped: studs, tile, finished bath.
+Motion verb: swap. Everything new comes up from below and takes the place of what was there. The tool and the room list swap the same way.
+Signature moment: their own bathroom under a full coat of their red with only the window lit. The coat strips off to studs around the same window, then tile, then the finished tub, and on a laptop the page steps back to show the whole room as the headline ends: change it!
+Material: four of their 4032 px photos of one bathroom, lined up on the window by camera angle only. Their logo red, bright room gray-white, pencil gray.
+Helps the business: people arrive at the store, or in the inbox, already carrying the numbers and photos a quote starts with.
+Fonts: Sora for everything, heavy and tight for the words, regular for reading.
+Color: red oklch(.53 .205 23) used like a door, room oklch(.955 .004 250), plaster oklch(.9 .006 250), pencil oklch(.27 .015 265).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Air-Tight Windows &amp; Remodeling | Richland, WA</title>
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta name="description" content="Windows, doors, floors, kitchens and baths in the Tri-Cities. A husband-and-wife company with a store at 1017 Wright Ave., Richland. (509) 943-6399.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#c4122f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Air-Tight Windows &amp; Remodeling">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://foresight-productions.github.io/fp-demo-airtight/">
+<meta property="og:title" content="Air-Tight Windows &amp; Remodeling | Richland, WA">
+<meta property="og:description" content="Windows, doors, floors, kitchens and baths in the Tri-Cities. A husband-and-wife company with a store at 1017 Wright Ave., Richland.">
+<meta property="og:image" content="https://foresight-productions.github.io/fp-demo-airtight/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A white tub under an arched window in a finished bathroom, below the words: change it!">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Air-Tight Windows &amp; Remodeling | Richland, WA">
+<meta name="twitter:description" content="Windows, doors, floors, kitchens and baths in the Tri-Cities. A husband-and-wife company with a store at 1017 Wright Ave., Richland.">
+<meta name="twitter:image" content="https://foresight-productions.github.io/fp-demo-airtight/assets/og.jpg">
+<link rel="preload" href="assets/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/win.avif" as="image" type="image/avif">
+<script>document.documentElement.className=matchMedia('(prefers-reduced-motion:reduce)').matches?'js':'js cine'</script>
+<link rel="stylesheet" href="assets/page.css">
+<style>
+/* ---------- the swap ---------- */
+.swap{position:relative;background:var(--red);color:var(--room)}
+.stage{position:relative;overflow:hidden;overflow:clip}
+.cine .swap{height:330svh}.cine .stage{position:sticky;top:0;height:100svh}
+.stage{--sw:max(118vw,61.5svh);--sh:calc(var(--sw)*1.0824);--st:calc(100svh - var(--sh)*.98);--tx:var(--pad);--word:min(26vw,11.6svh)}
+.set{position:absolute;left:0;top:var(--st);width:var(--sw);height:var(--sh)}
+.set img{display:block;width:100%;height:100%}
+.wall{position:relative;height:100svh;isolation:isolate}
+.coat{position:absolute;inset:0;-webkit-mask-image:linear-gradient(transparent,black 14%);mask-image:linear-gradient(transparent,black 14%)}
+.wall .set::before{content:"";position:absolute;z-index:1;left:-8%;top:22%;width:78%;height:58%;background:radial-gradient(closest-side,oklch(.66 .2 25/.6),oklch(.53 .205 23/0))}
+.pane{position:absolute;z-index:2;left:11.76%;top:35.14%;width:37.25%;aspect-ratio:190/146;clip-path:polygon(3.30% 16.41%,6.95% 13.42%,16.42% 9.21%,25.67% 6.32%,34.71% 4.89%,43.62% 4.36%,52.42% 4.91%,61.16% 5.99%,69.83% 7.78%,78.46% 10.47%,87.08% 13.52%,96.14% 16.77%,96.16% 98.22%,4.15% 98.23%)}
+h1{position:absolute;z-index:2;left:var(--tx);top:80px;font-size:min(14.4vw,6.5svh);line-height:.98;white-space:nowrap}
+.low{position:absolute;z-index:2;left:var(--tx);right:var(--pad);top:calc(var(--st) + var(--sh)*.65)}
+.low p{font-size:1.12rem;line-height:1.4;max-width:25em;font-weight:500;text-wrap:balance}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.5rem;margin-top:1.1rem}
+.word{position:absolute;z-index:3;left:var(--tx);top:80px;font-size:var(--word);line-height:.92;font-weight:750;letter-spacing:-.055em}
+.room{position:absolute;inset:0;overflow:hidden;visibility:hidden;contain:paint;pointer-events:none}
+.shot{position:absolute;inset:0;display:block}
+.wall .word{visibility:hidden}
+html:not(.cine) .r1,html:not(.cine) .r2,html:not(.cine) .wall .word{display:none}
+html:not(.cine) .r3{position:relative;visibility:visible;height:100svh}
+@media (min-aspect-ratio:1/1){
+ .stage{--sw:100vw;--st:calc(47svh - var(--sh)*.565);--tx:52.5vw;--word:min(8.6vw,17svh)}
+ .r3 .set picture{position:absolute;left:-9.8%;top:23.19%;width:123.53%;height:90.58%}
+ h1{top:max(92px,13svh);font-size:min(6.2vw,12.4svh);line-height:.96}
+ .low{top:calc(max(92px,13svh) + min(6.2vw,12.4svh)*2.88 + 4.6svh)}
+ .low p{font-size:clamp(1.05rem,1.45vw,1.5rem)}
+ .word{top:auto;bottom:calc(53svh + 2.6svh);white-space:nowrap}
+ .r3 .set{transform-origin:0 0}
+ .r2 .word{left:58.5vw}
+ .low p{text-wrap:balance;max-width:29em}
+ .r2 .word,.r3 .word{text-shadow:0 0 .5em oklch(.2 .02 265/.45)}
+ .br,.b2{display:none}
+}
+@media (max-aspect-ratio:1/1){.b1{display:none}}
+@media (max-aspect-ratio:1/1) and (min-width:600px){.b1{display:inline}.b2{display:none}h1{font-size:min(11.6vw,8.2svh)}}
+@media (max-width:768px){.stage .acts{flex-wrap:nowrap;gap:1rem}.stage .btn{padding:0 1.05rem;white-space:nowrap}}
+/* ---------- bring two numbers ---------- */
+.bring{padding:var(--gap) var(--pad)}
+.bring h2{max-width:11em}
+.bring .in{margin-top:1rem;max-width:36em}
+.tool{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:2rem 5vw;margin-top:2.4rem;align-items:start}
+.pick{display:flex;flex-wrap:wrap;gap:.5rem;grid-column:1/-1}
+.pick button{min-height:48px;padding:0 1.15rem;border:2px solid var(--ink);background:none;color:var(--ink);font:650 1.02rem/1 Sora,fb,sans-serif;letter-spacing:-.02em;cursor:pointer;transition:background .2s,color .2s}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--room)}
+@media (hover:hover){.pick button:not([aria-pressed=true]):hover{background:var(--plaster)}}
+.fit{position:relative;height:min(62svh,560px);background:var(--plaster);overflow:hidden;touch-action:pan-y}
+.open{position:absolute;left:50%;top:50%;translate:-50% -50%;border:8px solid var(--white);box-shadow:0 14px 34px oklch(.3 .02 265/.28);background:var(--plaster)}
+.open .pic{position:absolute;inset:0;overflow:hidden}
+.open img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.open img.new{animation:up .5s var(--e)}
+@keyframes up{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+.open b{position:absolute;white-space:nowrap;font-weight:700;font-size:1.25rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.open .bw{left:50%;bottom:calc(100% + 14px);translate:-50% 0}.open .bh{left:calc(100% + 16px);top:50%;translate:0 -50%}
+.grip{position:absolute;right:-30px;bottom:-30px;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:var(--red);cursor:nwse-resize;touch-action:none;display:grid;place-items:center;color:var(--white)}
+.nums{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:end;margin-top:1rem}
+.nums label{font-weight:600;font-size:1rem}.nums input{display:block;width:7.2rem;margin-top:.3rem}
+.nums p{font-weight:600;font-size:1.05rem;min-height:1.5em;padding-bottom:.8rem}
+.lists h3{font-size:clamp(1.5rem,2.1vw,2.1rem)}
+.lists ul{margin:.9rem 0 0;padding:0;list-style:none}.lists li{padding:.72rem 0;border-top:1.5px solid var(--line)}.lists li:last-child{border-bottom:1.5px solid var(--line)}
+.lists .btn{margin-top:1.4rem}
+.js .lists>div[hidden]{display:none}
+html:not(.js) .pick,html:not(.js) .left{display:none}html:not(.js) .tool{grid-template-columns:1fr}html:not(.js) .lists>div+div{margin-top:2.4rem}
+.shop{display:flex;flex-wrap:wrap;gap:1.2rem 4vw;align-items:center;justify-content:space-between;margin-top:2.8rem;padding-top:1.6rem;border-top:4px solid var(--ink)}
+.shop p{font-size:1.1rem;line-height:1.45}.shop strong{display:block;font-size:clamp(1.4rem,2.1vw,2rem);letter-spacing:-.035em;line-height:1.15}
+/* ---------- rooms ---------- */
+.rooms{background:var(--white)}
+.look{position:relative;overflow:hidden;overflow:clip;height:min(100svh,62vw);background:var(--plaster)}
+.look img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.look img.new{animation:up .6s var(--e)}
+.rooms .t{background:var(--red);color:var(--room);padding:clamp(2.2rem,6svh,4rem) var(--pad) clamp(1.8rem,4.5svh,3rem)}
+.names{list-style:none;margin:0;padding:0 var(--pad) clamp(2.5rem,8svh,5rem)}
+.names a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) auto;gap:.2rem 4vw;align-items:center;padding:1.15rem 0;border-bottom:1.5px solid var(--line);text-decoration:none}
+.names h3{font-size:clamp(1.65rem,3.9vw,4rem);line-height:1;transition:color .2s}
+.names p{max-width:32em}
+.names img{display:none}
+.names svg{width:34px;height:34px;transition:translate .35s var(--e)}
+@media (hover:hover){.names a:hover h3{color:var(--red)}.names a:hover svg{translate:8px 0}}
+/* ---------- deer ---------- */
+.deer{background:var(--ink);color:var(--room);padding:var(--gap) var(--pad)}
+.pairs{display:grid;grid-template-columns:.686fr 1fr;gap:clamp(8px,1vw,18px);margin-top:2.4rem}
+.pairs img{width:100%;height:auto;display:block}
+.pairs figure{margin:0}.pairs figcaption{margin-top:.7rem;font-size:1.05rem}
+.deer .in{max-width:34em;margin-top:1.1rem}
+/* ---------- who ---------- */
+.who{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--room)}
+.who .ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.who .tx{padding:var(--gap) var(--pad) var(--gap) clamp(28px,4.5vw,80px)}
+.who .in{margin:1.2rem 0 1.8rem;max-width:33em}
+@media (max-width:900px){
+ .tool{grid-template-columns:1fr;gap:1.3rem;margin-top:1.5rem}.fit{height:42svh;margin:0 calc(var(--pad)*-1)}.pick{gap:6px;flex-wrap:nowrap}.pick button{flex:1 1 auto;padding:0 .3rem;font-size:.94rem}
+ .lists li{padding:.55rem 0}.shop{margin-top:1.8rem;padding-top:1.1rem;gap:.9rem}
+ .look{height:58svh}
+ .names a{grid-template-columns:minmax(0,1fr) 108px;gap:.25rem 1rem;padding:.85rem 0}.names h3{font-size:1.6rem}.names p{grid-column:1;font-size:1rem;line-height:1.4}.names img{display:block;grid-column:2;grid-row:1/3;width:108px;height:96px;object-fit:cover}.names svg{display:none}
+ .pairs{grid-template-columns:1fr;gap:1.1rem;margin:1.6rem calc(var(--pad)*-1) 0}.pairs figcaption{padding:0 var(--pad);margin-top:.5rem}.pairs figure:first-child img{height:44svh;object-fit:cover;object-position:50% 20%}
+ .who{grid-template-columns:1fr}.who .ph{height:54svh}.who .ph img{object-position:50% 20%}.who .tx{padding:2.6rem var(--pad) 3.2rem}
+}
+</style>
+<link rel="canonical" href="https://foresight-productions.github.io/fp-demo-airtight/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","LocalBusiness","GeneralContractor"],"@id":"https://foresight-productions.github.io/fp-demo-airtight/#business","name":"Air-Tight Windows & Remodeling","description":"Windows, doors, floors, kitchens and baths in the Tri-Cities. A husband-and-wife company with a store at 1017 Wright Ave., Richland. (509) 943-6399.","url":"https://www.airtightwindowsandremodel.com/","telephone":"+1-509-943-6399","email":"airtight.office@gmail.com","image":"https://foresight-productions.github.io/fp-demo-airtight/assets/og.jpg","foundingDate":"2011","address":{"@type":"PostalAddress","streetAddress":"1017 Wright Ave.","addressLocality":"Richland","addressRegion":"WA","postalCode":"99354","addressCountry":"US"},"areaServed":["Richland","Kennewick","Pasco","Tri-Cities, Washington"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"16:30"}],"sameAs":["https://www.facebook.com/AirTightRemodling","https://www.instagram.com/airtight1017/","https://www.bbb.org/us/wa/richland/profile/construction-services/air-tight-windows-and-remodeling-llc-1296-1000004935"],"makesOffer":[{"@type":"Offer","itemOffered":{"@id":"https://foresight-productions.github.io/fp-demo-airtight/#service-1"}},{"@type":"Offer","itemOffered":{"@id":"https://foresight-productions.github.io/fp-demo-airtight/#service-2"}},{"@type":"Offer","itemOffered":{"@id":"https://foresight-productions.github.io/fp-demo-airtight/#service-3"}},{"@type":"Offer","itemOffered":{"@id":"https://foresight-productions.github.io/fp-demo-airtight/#service-4"}},{"@type":"Offer","itemOffered":{"@id":"https://foresight-productions.github.io/fp-demo-airtight/#service-5"}}]},{"@type":"Service","@id":"https://foresight-productions.github.io/fp-demo-airtight/#service-1","name":"Window and door replacement","description":"Replacement windows, patio doors, entry doors and egress windows, including Pella and Therma-Tru, with help on local rebates.","url":"https://foresight-productions.github.io/fp-demo-airtight/windows-doors/","provider":{"@id":"https://foresight-productions.github.io/fp-demo-airtight/#business"}},{"@type":"Service","@id":"https://foresight-productions.github.io/fp-demo-airtight/#service-2","name":"Kitchen remodels","description":"Layout, cabinets, counters, tile backsplash and floors, with electrical and plumbing subcontracted.","url":"https://foresight-productions.github.io/fp-demo-airtight/kitchens/","provider":{"@id":"https://foresight-productions.github.io/fp-demo-airtight/#business"}},{"@type":"Service","@id":"https://foresight-productions.github.io/fp-demo-airtight/#service-3","name":"Bathroom remodels","description":"Full bathroom remodels with tile, tubs, showers and floors.","url":"https://foresight-productions.github.io/fp-demo-airtight/bathrooms/","provider":{"@id":"https://foresight-productions.github.io/fp-demo-airtight/#business"}},{"@type":"Service","@id":"https://foresight-productions.github.io/fp-demo-airtight/#service-4","name":"Floors","description":"Hardwood, laminate, tile and vinyl plank floors, installed or repaired.","url":"https://foresight-productions.github.io/fp-demo-airtight/floors/","provider":{"@id":"https://foresight-productions.github.io/fp-demo-airtight/#business"}},{"@type":"Service","@id":"https://foresight-productions.github.io/fp-demo-airtight/#service-5","name":"Whole-home remodeling","description":"Siding, decks, railings, basements, sheetrock, trim and roof repair.","url":"https://foresight-productions.github.io/fp-demo-airtight/whole-home/","provider":{"@id":"https://foresight-productions.github.io/fp-demo-airtight/#business"}},{"@type":"WebSite","@id":"https://foresight-productions.github.io/fp-demo-airtight/#website","url":"https://foresight-productions.github.io/fp-demo-airtight/","name":"Air-Tight Windows & Remodeling","publisher":{"@id":"https://foresight-productions.github.io/fp-demo-airtight/#business"}},{"@type":"WebPage","@id":"https://foresight-productions.github.io/fp-demo-airtight/#page","url":"https://foresight-productions.github.io/fp-demo-airtight/","name":"Air-Tight Windows & Remodeling | Richland, WA","description":"Windows, doors, floors, kitchens and baths in the Tri-Cities. A husband-and-wife company with a store at 1017 Wright Ave., Richland. (509) 943-6399.","isPartOf":{"@id":"https://foresight-productions.github.io/fp-demo-airtight/#website"},"about":{"@id":"https://foresight-productions.github.io/fp-demo-airtight/#business"}},{"@type":"FAQPage","@id":"https://foresight-productions.github.io/fp-demo-airtight/#questions","mainEntity":[{"@type":"Question","name":"Are there rebates for new windows?","acceptedAnswer":{"@type":"Answer","text":"There can be. We work with the City of Richland, Benton PUD and Benton REA on rebates for energy-efficient windows and doors. Which one fits depends on who sends your power bill, so bring it along."}},{"@type":"Question","name":"What if I am not happy with the work?","acceptedAnswer":{"@type":"Answer","text":"“Our customers come first, and we offer a 100% satisfaction guarantee.” Ask us how it works before you sign."}},{"@type":"Question","name":"Can I pay over time?","acceptedAnswer":{"@type":"Answer","text":"We partnered with TRI-CU Credit Union, a local credit union, to give customers a quick and easy approval process. Ask at the store."}},{"@type":"Question","name":"Who does the plumbing and electrical?","acceptedAnswer":{"@type":"Answer","text":"On kitchens and baths we subcontract the electrical and plumbing upgrades. We plan the layout and do the tile, the floors and the cabinets."}},{"@type":"Question","name":"Is my job too small?","acceptedAnswer":{"@type":"Answer","text":"No. We do simple window and trim updates and whole kitchen and bath remodels, all over the greater Tri-Cities."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#store">Skip to the store</a>
+<header><nav id="nav" aria-label="Main"><a class="brand" href="#top">Air-Tight <span>Windows &amp; Remodeling</span></a><div class="nav-links" id="menu"><a href="#store">The store</a><a href="#rooms">What we change</a><a href="#ask">Questions</a><a href="about/">About us</a><a class="tel" href="tel:+15099436399">(509) 943-6399</a></div><button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button></nav></header>
+<main>
+<section class="swap" id="top" aria-label="One bathroom, changed"><div class="stage">
+<div class="wall"><div class="set"><picture class="coat"><source type="image/avif" srcset="assets/coat.avif"><img src="assets/coat.webp" width="1960" height="2121" alt=""></picture><picture class="pane"><source type="image/avif" srcset="assets/win.avif"><img src="assets/win.webp" width="720" height="553" fetchpriority="high" alt="A wide arched window with frosted glass, full of daylight"></picture></div>
+<h1>If you call it <br>home but <br class="b2">don’t <br class="b1">like <br class="b2">the house,</h1>
+<p class="word w1" aria-hidden="true">strip <br class="br">it,</p>
+<div class="low"><p>Windows, doors, floors, kitchens and baths for the Tri-Cities. Our store is at 1017 Wright Ave., Richland.</p><div class="acts"><a class="btn" href="#store">Come to the store</a><a class="call" href="tel:+15099436399">(509) 943-6399</a></div></div></div>
+<div class="room r1"><div class="shot"><div class="set"><picture><source media="(min-aspect-ratio:1/1)" type="image/avif" srcset="assets/studs-wide.avif"><source media="(min-aspect-ratio:1/1)" srcset="assets/studs-wide.webp"><source type="image/avif" srcset="assets/studs-tall.avif"><img src="assets/studs-tall.webp" width="1300" height="1407" decoding="async" alt="The same bathroom down to bare studs, insulation and concrete below the window"></picture></div></div></div>
+<div class="room r2"><div class="shot"><div class="set"><picture><source media="(min-aspect-ratio:1/1)" type="image/avif" srcset="assets/tile-wide.avif"><source media="(min-aspect-ratio:1/1)" srcset="assets/tile-wide.webp"><source type="image/avif" srcset="assets/tile-tall.avif"><img src="assets/tile-tall.webp" width="1300" height="1407" decoding="async" alt="The same bathroom with gray wall tile going up around the window and the floor covered"></picture></div></div><p class="word">tile <br class="br">it,</p></div>
+<div class="room r3"><div class="shot"><div class="set"><picture><source media="(min-aspect-ratio:1/1)" type="image/avif" srcset="assets/done-wide.avif"><source media="(min-aspect-ratio:1/1)" srcset="assets/done-wide.webp"><source type="image/avif" srcset="assets/done-tall.avif"><img src="assets/done-tall.webp" width="1300" height="1407" decoding="async" alt="The same bathroom finished: a white freestanding tub under the window, a glass shower and gray tile"></picture></div></div><p class="word">change <br class="br">it!</p></div>
+</div></section>
+
+<section class="bring" id="store" aria-labelledby="bh">
+<h2 id="bh">Bring two numbers to the&nbsp;store.</h2>
+<p class="in">How wide and how tall. With those and a few photos on your phone, we have something to talk about. Pick what you want to change, then pull the corner to size.</p>
+<div class="tool">
+<div class="pick" role="group" aria-label="What do you want to change?"><button type="button" data-k="window" aria-pressed="true">Window</button><button type="button" data-k="door" aria-pressed="false">Door</button><button type="button" data-k="floor" aria-pressed="false">Floor</button><button type="button" data-k="kitchen" aria-pressed="false">Kitchen</button><button type="button" data-k="bath" aria-pressed="false">Bath</button></div>
+<div class="left"><div class="fit"><div class="open"><div class="pic"><img src="assets/t-window.webp" width="700" height="525" loading="lazy" alt=""></div><b class="bw" aria-hidden="true"></b><b class="bh" aria-hidden="true"></b><button class="grip" type="button" tabindex="-1" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M5 5l14 14M5 11V5h6M19 13v6h-6"/></svg></button></div></div>
+<div class="nums"><label>Width, <span class="u">inches</span><input id="nw" type="number" inputmode="numeric" min="12" max="120" value="48"></label><label>Height, <span class="u">inches</span><input id="nh" type="number" inputmode="numeric" min="12" max="96" value="42"></label><p class="sum" aria-live="polite"></p></div></div>
+<div class="lists">
+<div data-for="window"><h3>For a window, bring</h3><ul><li>The width and height of the opening. Rough is fine to start.</li><li>How many windows, and which rooms they are in.</li><li>One photo from inside and one from outside.</li><li>If it is a basement bedroom, say so. Egress windows have their own rules.</li></ul></div>
+<div data-for="door"><h3>For a door, bring</h3><ul><li>The width and height of the door itself.</li><li>Which side the hinges are on, and whether it swings in or out.</li><li>One photo from inside and one from outside.</li><li>Front door, patio slider or a door between rooms.</li></ul></div>
+<div data-for="floor"><h3>For a floor, bring</h3><ul><li>The length and width of each room.</li><li>What is down now: carpet, tile, wood or bare concrete.</li><li>A photo of each doorway, where the new floor meets the old.</li><li>Who walks on it: kids, dogs, muddy boots, wheelchairs.</li></ul></div>
+<div data-for="kitchen"><h3>For a kitchen, bring</h3><ul><li>The length and width of the room.</li><li>A photo of each wall, straight on.</li><li>What bothers you most: the layout, the cabinets, the counters or the floor.</li><li>Pictures of kitchens you like. Any style.</li></ul></div>
+<div data-for="bath"><h3>For a bathroom, bring</h3><ul><li>The length and width of the room.</li><li>A photo of each wall, and one of the floor.</li><li>Tub, shower or both.</li><li>Anything soft, stained or leaking. Say it early.</li></ul></div>
+<a class="btn red" id="put" href="#go">Put this in a message</a>
+</div></div>
+<div class="shop"><p><strong>1017 Wright Ave., Richland</strong><span class="now">Monday to Friday, 8 am to 4:30 pm. Closed Saturday and Sunday.</span></p><div class="acts"><a class="btn ink" href="https://www.google.com/maps/dir/?api=1&amp;destination=1017+Wright+Ave,+Richland,+WA+99354">Get directions</a><a class="call" href="tel:+15099436399">Call the store</a></div></div>
+</section>
+
+<section class="rooms" id="rooms" aria-labelledby="rh"><div class="t"><h2 id="rh">Change one room. Or&nbsp;all&nbsp;of&nbsp;them.</h2></div>
+<div class="look"><picture><source media="(max-width:900px)" type="image/avif" srcset="assets/kitchen-m.avif"><source media="(max-width:900px)" srcset="assets/kitchen-m.webp"><source type="image/avif" srcset="assets/kitchen.avif"><img src="assets/kitchen.webp" width="2200" height="1466" loading="lazy" decoding="async" alt="A white kitchen with a long stone island, black range hood, glass pendants and tall wood-framed patio doors"></picture></div>
+<ul class="names">
+<li><a href="kitchens/" data-p="kitchen"><h3>Kitchens</h3><p>Layout, cabinets, counters, backsplash and floor. Country-chic to sleek and modern.</p><img src="assets/t-kitchen.webp" width="700" height="607" loading="lazy" alt=""><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 17h25M19 7l10 10-10 10"/></svg></a></li>
+<li><a href="bathrooms/" data-p="tubin"><h3>Bathrooms</h3><p>See the whole bathroom above, from bare studs to the finished tub.</p><img src="assets/t-bath.webp" width="700" height="887" loading="lazy" alt=""><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 17h25M19 7l10 10-10 10"/></svg></a></li>
+<li><a href="windows-doors/" data-p="windowday"><h3>Windows and doors</h3><p>Pella windows and doors, Therma-Tru entry doors, egress windows, and rebates.</p><img src="assets/four.webp" width="960" height="540" loading="lazy" alt=""><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 17h25M19 7l10 10-10 10"/></svg></a></li>
+<li><a href="floors/" data-p="floor"><h3>Floors</h3><p>Hardwood, laminate, tile and vinyl plank. How to pick between them.</p><img src="assets/t-floor.webp" width="700" height="405" loading="lazy" alt=""><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 17h25M19 7l10 10-10 10"/></svg></a></li>
+<li><a href="whole-home/" data-p="bedroom"><h3>The whole house</h3><p>Siding, decks, railings, basements, sheetrock, trim and roof repair.</p><img src="assets/railing.webp" width="960" height="720" loading="lazy" alt=""><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 17h25M19 7l10 10-10 10"/></svg></a></li>
+</ul></section>
+
+<section class="deer" aria-labelledby="dh"><h2 id="dh">The deer&nbsp;stayed.</h2><p class="in">Nearly everything else in this room changed: new stone, new paint, new carpet, and a stove where the open fireplace was.</p>
+<div class="pairs"><figure><picture><source type="image/avif" srcset="assets/deer-during.avif"><img src="assets/deer-during.webp" width="1200" height="1312" loading="lazy" decoding="async" alt="A man in an orange shirt setting stone above a fireplace in a tan room with brown carpet, a mounted deer on each side"></picture><figcaption>The stone going up.</figcaption></figure><figure><picture><source type="image/avif" srcset="assets/deer-after.avif"><img src="assets/deer-after.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="The same room finished, with gray walls, gray carpet, a stone fireplace with a wood mantel and stove, and the same two deer"></picture><figcaption>The same wall, done.</figcaption></figure></div></section>
+
+<section class="who" id="ask" aria-labelledby="wh"><div class="ph"><picture><source type="image/avif" srcset="assets/crew-m.avif"><img src="assets/crew-m.webp" width="1280" height="1373" loading="lazy" decoding="async" alt="A man in a red shirt and cap carrying a tool belt, a box of caulk and a saw past a newly installed window"></picture></div>
+<div class="tx"><h2 id="wh">A husband, a wife and a&nbsp;store.</h2>
+<p class="in">Air-Tight opened in Richland in 2011. The owners have more than 25 years in home improvement. <a href="about/">More about us</a></p>
+<details class="qa"><summary>Are there rebates for new windows?</summary><p>There can be. We work with the City of Richland, Benton PUD and Benton REA on rebates for energy-efficient windows and doors. Which one fits depends on who sends your power bill, so bring it along.</p></details>
+<details class="qa"><summary>What if I am not happy with the work?</summary><p>“Our customers come first, and we offer a 100% satisfaction guarantee.” Ask us how it works before you sign.</p></details>
+<details class="qa"><summary>Can I pay over time?</summary><p>We partnered with TRI-CU Credit Union, a local credit union, to give customers a quick and easy approval process. Ask at the store.</p></details>
+<details class="qa"><summary>Who does the plumbing and electrical?</summary><p>On kitchens and baths we subcontract the electrical and plumbing upgrades. We plan the layout and do the tile, the floors and the cabinets.</p></details>
+<details class="qa"><summary>Is my job too small?</summary><p>No. We do simple window and trim updates and whole kitchen and bath remodels, all over the greater Tri-Cities.</p></details>
+</div></section>
+
+<section class="go" id="go" aria-labelledby="gh"><div class="gl"><h2 id="gh">Like the <img class="lit" src="assets/win.webp" width="720" height="553" loading="lazy" alt=""><br>house again.</h2><a class="big" href="tel:+15099436399">(509) 943-6399</a>
+<p><a href="mailto:airtight.office@gmail.com">airtight.office@gmail.com</a></p><p>1017 Wright Ave., Richland, WA 99354<br><span class="now">Monday to Friday, 8 am to 4:30 pm. Closed Saturday and Sunday.</span></p></div>
+<form novalidate><label>Your name<input name="name" autocomplete="name"></label><label>Phone or email<input name="reach" autocomplete="tel"></label><label class="w">What do you want to change?<textarea name="msg" rows="4"></textarea></label><button class="btn" type="submit">Send it to the store</button><p class="note" role="status"></p></form></section>
+</main>
+<footer class="foot"><p>Air-Tight Windows &amp; Remodeling, LLC. BBB accredited. EPA certified.</p><p><a href="https://www.facebook.com/AirTightRemodling">Facebook</a><a href="https://www.instagram.com/airtight1017/">Instagram</a><a href="#top">Back to the window</a></p></footer>
+<div class="bar off"><a href="tel:+15099436399">Call (509) 943-6399</a><a href="#go">Message</a></div>
+<script defer src="assets/lib/gsap.min.js"></script><script defer src="assets/lib/ScrollTrigger.min.js"></script><script defer src="assets/site.js"></script>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const R=document.documentElement,$=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+ /* the swap */
+ if(R.classList.contains('cine')){if(!window.gsap||!window.ScrollTrigger)R.classList.remove('cine');else{
+  gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
+  const mm=gsap.matchMedia();
+  mm.add({wide:'(min-aspect-ratio:1/1)',tall:'(max-aspect-ratio:1/1)'},c=>{const w=c.conditions.wide,set=$('.wall .set'),at=f=>'inset('+(f?set.offsetTop+set.offsetHeight*f:0)+'px 0px 0px 0px)',shut=()=>'inset('+innerHeight+'px 0px 0px 0px)',on='inset(-10% -10% -16% -10%)',gone='inset(-10% -10% 130% -10%)',wait='inset(130% -10% -16% -10%)';
+   gsap.set('.room,.wall .word',{autoAlpha:1});
+   const t=gsap.timeline({defaults:{ease:'power1.inOut'},scrollTrigger:{trigger:'#top',start:'top top',end:'bottom bottom',scrub:.35,invalidateOnRefresh:true}});
+   const rise=(r,f,s,d)=>t.fromTo(r+' .shot',{clipPath:shut},{clipPath:()=>at(f),duration:d},s),come=(e,s)=>t.fromTo(e,{clipPath:wait},{clipPath:on,duration:.5},s),leave=(e,s)=>t.fromTo(e,{clipPath:on},{clipPath:gone,duration:.5,immediateRender:false},s);
+   /* one line always leaves before the next arrives */
+   t.fromTo('.low',{autoAlpha:1},{autoAlpha:0,duration:.35},.15);leave('.stage h1',.25);
+   rise('.r1',w?.565:.5,.4,2.1);come('.w1',w?1.75:1.1);
+   leave('.w1',3.3);rise('.r2',w?0:.345,3.4,1.9);come('.r2 .word',w?4.9:3.85);
+   leave('.r2 .word',6.1);rise('.r3',w?0:.345,6.2,1.9);come('.r3 .word',w?7.7:6.65);
+   /* then step back and see the whole room */
+   if(w){const s=()=>{const H=set.offsetHeight,T=set.offsetTop;return Math.min(1,Math.max(.815,(T+.363*H-60)/(.1311*H)))};t.fromTo('.r3 .set',{scale:1,x:0,y:0},{scale:s,x:()=>set.offsetWidth*.098*s()*(1-s())/.185,y:()=>.363*set.offsetHeight*(1-s()),duration:1.5},8.1)}
+   t.to({},{duration:.7})});
+  document.fonts.ready.then(()=>ScrollTrigger.refresh());
+  $('.stage').addEventListener('focusin',()=>{if(scrollY>innerHeight*.4&&scrollY<$('#top').offsetHeight)scrollTo({top:0,behavior:'instant'})})}}
+ /* two numbers */
+ const K={window:{n:'a window',u:'inches',w:[12,120,48],h:[12,96,42],l:'Height'},door:{n:'a door',u:'inches',w:[18,144,36],h:[60,108,80],l:'Height'},floor:{n:'a floor',u:'feet',w:[3,40,15],h:[3,40,12],l:'Length'},kitchen:{n:'a kitchen',u:'feet',w:[5,30,14],h:[5,30,11],l:'Length'},bath:{n:'a bathroom',u:'feet',w:[4,24,10],h:[4,24,9],l:'Length'}};
+ let k='window',auto='';const box=$('.fit'),op=$('.open'),nw=$('#nw'),nh=$('#nh'),msg=$('[name=msg]'),lim=(v,[a,b])=>Math.min(b,Math.max(a,Math.round(v)||a));
+ const scale=()=>{const c=K[k],W=box.clientWidth-136,H=box.clientHeight-104;return Math.min(W/c.w[1],H/c.h[1])},val=()=>[lim(nw.value,K[k].w),lim(nh.value,K[k].h)];
+ /* sizes grow on a soft curve so small openings are still easy to grab */
+ const cur=(v,m)=>m*Math.pow(v/m,.45);
+ const draw=()=>{const c=K[k],[w,h]=val(),s=scale(),f=cur(Math.max(w,h),Math.max(c.w[1],c.h[1]))/Math.max(w,h);const W=w*f*s,H=h*f*s,q=Math.min(1,(box.clientWidth-136)/W,(box.clientHeight-104)/H);op.style.width=W*q+'px';op.style.height=H*q+'px';const u=c.u=='feet'?' ft':' in';$('.bw').textContent=w+u;$('.bh').textContent=h+u;$('.sum').textContent=c.u=='feet'?(w*h).toLocaleString()+' square feet':'';return f*s*q};
+ const pick=(n,on)=>{k=n;const c=K[k];$$('.pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));$$('.lists>div').forEach(d=>d.hidden=d.dataset.for!=k);$$('.nums .u').forEach(e=>e.textContent=c.u);nh.parentNode.firstChild.data=c.l+', ';nw.min=c.w[0];nw.max=c.w[1];nh.min=c.h[0];nh.max=c.h[1];nw.value=c.w[2];nh.value=c.h[2];if(on){const i=new Image;i.alt='';i.className='new';i.onload=()=>{const p=$('.pic');while(p.children.length>1)p.firstChild.remove();p.append(i)};i.src='assets/t-'+k+'.webp'}draw()};
+ $$('.pick button').forEach(b=>b.onclick=()=>pick(b.dataset.k,1));
+ [nw,nh].forEach(e=>{e.oninput=draw;e.onchange=()=>{[nw.value,nh.value]=val();draw()}});
+ const g=$('.grip');let d=null;g.onpointerdown=e=>{g.setPointerCapture(e.pointerId);const r=op.getBoundingClientRect();d={x:r.left+r.width/2,y:r.top+r.height/2,ox:e.clientX-r.right,oy:e.clientY-r.bottom,f:draw()};e.preventDefault()};
+ g.onpointermove=e=>{if(!d)return;const c=K[k];nw.value=lim((e.clientX-d.ox-d.x)*2/d.f,c.w);nh.value=lim((e.clientY-d.oy-d.y)*2/d.f,c.h);draw()};g.onpointerup=g.onpointercancel=()=>d=null;
+ $('#put').addEventListener('click',()=>{const [w,h]=val(),c=K[k],line='I would like to change '+c.n+'. It is about '+w+' by '+h+' '+c.u+'.';msg.value=auto&&msg.value.startsWith(auto)?line+msg.value.slice(auto.length):line+(msg.value?'\n'+msg.value:'');auto=line});
+ pick('window');addEventListener('resize',draw);
+ /* rooms swap on a laptop */
+ if(matchMedia('(hover:hover) and (min-width:901px)').matches){const L=$('.look');let now='kitchen',t;$$('.names a').forEach(a=>{const go=()=>{clearTimeout(t);t=setTimeout(()=>{const p=a.dataset.p;if(p==now)return;now=p;const i=new Image;i.alt='';i.className='new';i.onload=()=>{if(now!=p)return;$$('img.new',L).slice(0,-1).forEach(o=>o.remove());L.append(i)};i.src='assets/'+p+'.webp'},110)};a.addEventListener('mouseenter',go);a.addEventListener('focus',go)})}
+});
+</script>
+</body>
+</html>
